@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sipho Dladla — Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 90vh;
+      display: flex; align-items: center;
+      padding: 4rem 3rem;
+      position: relative; overflow: hidden;
+      /* background-attachment: fixed is broken on iOS — avoid it */
+      background: url('uploads/44.png') center center / cover no-repeat;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(10,10,10,0.93) 0%,
+        rgba(10,10,10,0.82) 40%,
+        rgba(10,10,10,0.50) 70%,
+        rgba(10,10,10,0.25) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; top: -80px; right: -60px;
+      width: 480px; height: 480px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.0;
+      color: var(--text); margin-bottom: 0.6rem;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-tagline {
+      font-size: 1rem; font-weight: 300;
+      color: var(--text2); margin-bottom: 1.8rem;
+      letter-spacing: 0.03em;
+    }
+    .hero-bio {
+      font-size: 0.92rem; color: var(--text2);
+      line-height: 1.85; max-width: 480px;
+      border-left: 2px solid var(--gold);
+      padding-left: 1.1rem; margin-bottom: 2.2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── OVAL PHOTO FRAME ── */
+    .id-card {
+      position: relative;
+      width: 300px; height: 440px;
+      margin: 0 auto;
+      border-radius: 50% / 50%;
+      overflow: hidden;
+      background-image: url('uploads/44.png');
+      background-size: cover;
+      background-position: center 25%;
+      background-repeat: no-repeat;
+      -webkit-mask-image: radial-gradient(ellipse 80% 88% at 50% 50%, black 60%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 88% at 50% 50%, black 60%, transparent 100%);
+    }
+    .id-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50% / 50%;
+      border: 1.5px solid rgba(201,168,76,0.5);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* STATS STRIP */
+    .stats-strip {
+      background: var(--dark2);
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      padding: 2.5rem 3rem;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900; color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.05em; }
+
+    /* CIRCUIT SVG paths */
+    #data-paths {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+    }
+
+    /* ── TABLET ── */
+    @media (max-width: 900px) {
+      .hero-grid { gap: 3rem; }
+      .id-card { width: 240px; height: 360px; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 3rem 1.2rem 2.5rem;
+        min-height: auto;
+        /* On mobile, show a fallback background colour since fixed is broken */
+        background: url('uploads/44.png') center top / cover no-repeat;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+      }
+      /* Photo shows ABOVE text on mobile */
+      .hero-grid > div:first-child { order: 2; }
+      .id-card { order: 1; width: 200px; height: 290px; margin-bottom: 0.5rem; }
+
+      .hero-name { font-size: clamp(2.6rem, 10vw, 3.6rem); }
+      .hero-tagline { font-size: 0.9rem; }
+      .hero-bio {
+        text-align: left;
+        font-size: 0.88rem;
+        margin-left: auto; margin-right: auto;
+      }
+      .hero-btns {
+        justify-content: center;
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+      .hero-btns .btn-primary,
+      .hero-btns .btn-outline { text-align: center; }
+
+      .stats-strip { padding: 2rem 1.2rem; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .stat-num { font-size: 2rem; }
+
+      /* Hide circuit lines on tiny screens — clutters small viewport */
+      #data-paths { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 2.5rem 1rem 2rem; }
+      .id-card { width: 170px; height: 250px; }
+      .stats-strip { padding: 1.8rem 1rem; }
+      .stats-inner { gap: 1.2rem; }
+      .stat-num { font-size: 1.75rem; }
+      .stat-label { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Circuit lines — hidden on mobile via CSS -->
+<svg id="data-paths" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#00FF41"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#00FF41"/>
+    </marker>
+  </defs>
+  <line x1="0" y1="15%" x2="25%" y2="15%" stroke="#00FF41" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="75%" y1="15%" x2="100%" y2="15%" stroke="#00FF41" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="0"   y1="25%" x2="18%" y2="45%" stroke="#00FF41" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="82%" y1="55%" x2="100%" y2="75%" stroke="#00FF41" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="20%" y1="80%" x2="45%" y2="65%" stroke="#00FF41" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="55%" y1="90%" x2="85%" y2="70%" stroke="#00FF41" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="35%" y1="5%"  x2="65%" y2="25%" stroke="#00FF41" stroke-width="1" marker-end="url(#arr)"/>
+  <polyline points="5%,60% 5%,72% 22%,72%" fill="none" stroke="#00FF41" stroke-width="1" marker-end="url(#arr2)"/>
+  <polyline points="95%,30% 95%,45% 78%,45%" fill="none" stroke="#00FF41" stroke-width="1" marker-end="url(#arr2)"/>
+  <polyline points="50%,95% 50%,82% 70%,82%" fill="none" stroke="#00FF41" stroke-width="1" marker-end="url(#arr2)"/>
+  <polyline points="30%,2% 30%,12% 55%,12%" fill="none" stroke="#00FF41" stroke-width="1" marker-end="url(#arr2)"/>
+  <circle cx="25%"  cy="15%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="75%"  cy="15%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="18%"  cy="45%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="45%"  cy="65%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="65%"  cy="25%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="22%"  cy="72%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="78%"  cy="45%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="85%"  cy="70%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="70%"  cy="82%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <circle cx="55%"  cy="12%" r="4" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <rect x="23%" y="40%" width="32" height="18" rx="2" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <rect x="62%" y="60%" width="32" height="18" rx="2" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <rect x="44%" y="20%" width="32" height="18" rx="2" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <rect x="10%" y="68%" width="32" height="18" rx="2" fill="none" stroke="#00FF41" stroke-width="1"/>
+  <rect x="80%" y="42%" width="32" height="18" rx="2" fill="none" stroke="#00FF41" stroke-width="1"/>
+</svg>
+
+<script src="nav.js"></script>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow fade-up delay-1">My Portfolio</p>
+      <h1 class="hero-name fade-up delay-2">Sipho<br/><span>Dladla</span></h1>
+      <p class="hero-tagline fade-up delay-3">Computer Science Graduate · Entrepreneur · Tech Innovator</p>
+      <p class="hero-bio fade-up delay-4">
+        A driven and technically versatile developer from Mafucula Community, Simunye — Lubombo Region, Eswatini. Founder of Arophid Stockfella and passionate builder of impactful software systems.
+      </p>
+      <div class="hero-btns fade-up delay-5">
+        <a href="projects.html" class="btn-primary">View My Work</a>
+        <a href="contact.html" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="id-card fade-up delay-2"></div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="fade-up delay-1">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Systems Developed</div>
+    </div>
+    <div class="fade-up delay-2">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Venture Founded</div>
+    </div>
+    <div class="fade-up delay-3">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years of Study</div>
+    </div>
+    <div class="fade-up delay-4">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Technologies Mastered</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

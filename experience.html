@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Experience — Sipho Dladla</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .exp-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 6px; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 2.8rem; }
+    .tl-dot {
+      position: absolute; left: -2rem; top: 5px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--dark);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+      transform: translateX(-50%);
+    }
+    .tl-dot.current {
+      background: #4CAF50;
+      box-shadow: 0 0 0 3px rgba(76,175,80,0.2), 0 0 8px rgba(76,175,80,0.4);
+    }
+    .tl-date {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .tl-card {
+      background: var(--dark2); border: 0.5px solid var(--border);
+      border-radius: 4px; padding: 1.4rem 1.6rem;
+      border-left: 2px solid var(--border2);
+      transition: border-color 0.2s;
+    }
+    .tl-card:hover { border-color: var(--gold); }
+    .tl-org {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--text); margin-bottom: 0.2rem;
+    }
+    .tl-role { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .tl-desc { font-size: 0.85rem; color: var(--text2); line-height: 1.75; }
+    .tl-highlights { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tl-bullet {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.82rem; color: var(--text2);
+    }
+    .tl-bullet::before { content: '▸'; color: var(--gold); flex-shrink: 0; }
+
+    /* COLUMN HEADING */
+    .col-heading {
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .col-heading::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+
+    /* CTA */
+    .exp-cta {
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 0.5px solid var(--border);
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    /* ── TABLET ── */
+    @media (max-width: 900px) {
+      .exp-layout { gap: 2.5rem; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .exp-layout { grid-template-columns: 1fr; gap: 0; }
+
+      /* Merge the two columns into one timeline flow */
+      .exp-layout > div:nth-child(2) { margin-top: 2.5rem; }
+
+      .tl-card { padding: 1.1rem 1.2rem; }
+      .tl-org { font-size: 1rem; }
+      .tl-desc { font-size: 0.83rem; }
+      .tl-bullet { font-size: 0.8rem; }
+
+      .col-heading { margin-bottom: 1.3rem; }
+
+      .exp-cta {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+      }
+      .exp-cta .btn-primary,
+      .exp-cta .btn-outline { text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .timeline { padding-left: 1.5rem; }
+      .tl-dot { left: -1.5rem; }
+      .tl-card { padding: 1rem; }
+      .tl-item { margin-bottom: 2rem; }
+    }
+  </style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+
+
+<main>
+  <div class="exp-layout">
+
+    <!-- EDUCATION -->
+    <div class="fade-up delay-1">
+      <div class="col-heading">🎓 Education</div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2022 – 2024</div>
+          <div class="tl-card">
+            <div class="tl-org">Eswatini College of Technology</div>
+            <div class="tl-role">Diploma in Computer Science · Mbabane, Eswatini</div>
+            <div class="tl-desc">Undertook a comprehensive Diploma in Computer Science, building deep technical skills across software development, networking, and systems design.</div>
+            <div class="tl-highlights">
+              <div class="tl-bullet">Python, PHP, HTML programming</div>
+              <div class="tl-bullet">Computer networking &amp; routing management</div>
+              <div class="tl-bullet">Server management &amp; administration</div>
+              <div class="tl-bullet">Database design &amp; management</div>
+              <div class="tl-bullet">System analysis &amp; design</div>
+              <div class="tl-bullet">Computer architecture</div>
+              <div class="tl-bullet">Developed 10+ software systems</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2017 – 2021</div>
+          <div class="tl-card">
+            <div class="tl-org">Lomahasha Central High School</div>
+            <div class="tl-role">High School Certificate · Lomahasha, Eswatini</div>
+            <div class="tl-desc">Completed secondary education at Lomahasha Central High School, developing the academic foundation and disciplined mindset that drove a successful career in technology.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="fade-up delay-2">
+      <div class="col-heading">💼 Professional Experience</div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot current"></div>
+          <div class="tl-date">Present</div>
+          <div class="tl-card">
+            <div class="tl-org">Arophid Stockfella</div>
+            <div class="tl-role">Founder &amp; Lead Developer · Eswatini</div>
+            <div class="tl-desc">Founded Arophid Stockfella — a technology-driven venture combining entrepreneurial vision with hands-on software development expertise.</div>
+            <div class="tl-highlights">
+              <div class="tl-bullet">Founded and launched the business from the ground up</div>
+              <div class="tl-bullet">Oversees all technical development and strategy</div>
+              <div class="tl-bullet">Driving product development and innovation</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Internship Period</div>
+          <div class="tl-card">
+            <div class="tl-org">Nkonyeni College</div>
+            <div class="tl-role">Software Developer Intern · Sidvokodvo, Eswatini</div>
+            <div class="tl-desc">Completed a productive internship at Nkonyeni College, delivering a real-world Android application to solve an institutional data collection challenge.</div>
+            <div class="tl-highlights">
+              <div class="tl-bullet">Designed &amp; developed an Android enrollment application</div>
+              <div class="tl-bullet">Enabled digital student data collection for new enrollees</div>
+              <div class="tl-bullet">Worked directly with college staff to meet requirements</div>
+              <div class="tl-bullet">Gained real-world mobile development experience</div>
+              <div class="tl-bullet">Sharpened professional skills across multiple domains</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="exp-cta fade-up">
+    <a href="projects.html" class="btn-primary">See My Projects</a>
+    <a href="contact.html" class="btn-outline">Contact Me</a>
+  </div>
+</main>
+
+</body>
+</html>

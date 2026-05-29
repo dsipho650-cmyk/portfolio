@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Sipho Dladla</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── PAGE HEADER WITH PHOTO BACKGROUND ── */
+    .page-header {
+      padding: 5rem 3rem 3.5rem;
+      border-bottom: 0.5px solid var(--border);
+      position: relative; overflow: hidden;
+      background: url('44.png') center top / cover no-repeat;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(10,10,10,0.93) 0%,
+        rgba(10,10,10,0.82) 40%,
+        rgba(10,10,10,0.55) 70%,
+        rgba(10,10,10,0.30) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page-header-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+
+    /* ── ABOUT GRID ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p {
+      font-size: 0.95rem; color: var(--text2);
+      line-height: 1.9; margin-bottom: 1.4rem;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .highlight-quote {
+      border-left: 2px solid var(--gold);
+      padding: 1rem 1.4rem; margin: 2rem 0;
+      background: rgba(201,168,76,0.04);
+      border-radius: 0 4px 4px 0;
+    }
+    .highlight-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--text);
+      font-style: italic; margin: 0 !important;
+    }
+
+    /* PROFILE SIDEBAR */
+    .profile-card {
+      background: var(--dark2); border: 0.5px solid var(--border);
+      border-radius: 6px; overflow: hidden;
+      position: sticky; top: 84px;
+    }
+    .profile-card-header {
+      background: linear-gradient(135deg, #161200, #2a2200);
+      padding: 2rem; text-align: center;
+      border-bottom: 0.5px solid var(--border);
+      position: relative;
+    }
+    .profile-card-header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .profile-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #8B6914);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--dark);
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+    }
+    .profile-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text); }
+    .profile-role { font-size: 0.8rem; color: var(--gold); margin-top: 0.2rem; }
+    .profile-body { padding: 1.5rem; }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      padding: 0.65rem 0;
+      border-bottom: 0.5px solid rgba(255,255,255,0.04);
+      font-size: 0.82rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon { color: var(--gold); width: 18px; flex-shrink: 0; text-align: center; }
+    .info-lbl { color: var(--muted); margin-bottom: 0.1rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-val { color: var(--text2); }
+
+    /* TRAITS */
+    .traits { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .trait {
+      background: rgba(201,168,76,0.08); border: 0.5px solid var(--border);
+      color: var(--text2); font-size: 0.75rem;
+      padding: 0.3rem 0.8rem; border-radius: 20px; letter-spacing: 0.03em;
+    }
+
+    /* ── TABLET ── */
+    @media (max-width: 900px) {
+      .about-grid { gap: 2.5rem; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      /* Profile card on top on mobile */
+      .about-grid > div:nth-child(2) { order: -1; }
+
+      .profile-card { position: static; }
+      .profile-card-header { padding: 1.5rem; }
+      .profile-avatar { width: 72px; height: 72px; font-size: 1.6rem; }
+      .profile-name { font-size: 1.05rem; }
+
+      .page-header { padding: 2.5rem 1.2rem 2rem; }
+
+      .highlight-quote { margin: 1.5rem 0; }
+      .highlight-quote p { font-size: 0.95rem; }
+
+      .about-text p { font-size: 0.9rem; }
+
+      /* CTA buttons stack */
+      div[style*="display: flex"][style*="gap: 1rem"] {
+        flex-direction: column !important;
+      }
+      div[style*="display: flex"][style*="gap: 1rem"] a {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-body { padding: 1rem; }
+      .info-row { gap: 0.6rem; font-size: 0.8rem; }
+      .trait { font-size: 0.72rem; padding: 0.28rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+
+
+<main>
+  <div class="about-grid">
+
+    <!-- LEFT: Bio Text -->
+    <div class="about-text">
+      <p class="fade-up">
+        My name is <strong>Sipho Dladla</strong>, born on the <strong>9th of June, 1999</strong>, and proudly raised in the <strong>Mafucula Community, Simunye</strong> — in the Lubombo Region of Eswatini. I am a Swazi national with a deep passion for technology and a relentless drive to build solutions that make a difference.
+      </p>
+
+      <div class="highlight-quote fade-up delay-1">
+        <p>"Technology is not just what I do — it's how I see the world and the problems in it."</p>
+      </div>
+
+      <p class="fade-up delay-1">
+        I completed my high school education at <strong>Lomahasha Central High School</strong> in 2021, where I developed an early interest in computers and logical thinking. This passion drove me to pursue a <strong>Diploma in Computer Science</strong> at the <strong>Eswatini College of Technology (ECOT)</strong>, where I sharpened my technical skills across programming, networking, database management, and system design.
+      </p>
+
+      <p class="fade-up delay-2">
+        During my studies, I developed <strong>more than 10 software systems</strong> — ranging from web platforms to database management applications — each one pushing me to think deeper and build better. I am comfortable working across the full development lifecycle, from system analysis and design right through to deployment.
+      </p>
+
+      <p class="fade-up delay-3">
+        Beyond academics, I had the privilege of completing my internship at <strong>Nkonyeni College, Sidvokodvo</strong>, where I built a fully functional <strong>Android application for student enrollment data collection</strong>. The experience of solving a real institutional challenge gave me invaluable hands-on confidence.
+      </p>
+
+      <p class="fade-up delay-3">
+        I am also the proud <strong>founder of Arophid Stockfella</strong> — a venture born from the belief that technology and entrepreneurship go hand-in-hand. I describe myself as a fit, disciplined, and goal-oriented individual who thrives on challenges and continuous growth.
+      </p>
+
+      <div class="traits fade-up delay-4">
+        <span class="trait">🎯 Goal-Oriented</span>
+        <span class="trait">💪 Disciplined</span>
+        <span class="trait">🛠️ Problem Solver</span>
+        <span class="trait">🚀 Entrepreneurial</span>
+        <span class="trait">🤝 Team Player</span>
+        <span class="trait">📚 Continuous Learner</span>
+        <span class="trait">🇸🇿 Proudly Swazi</span>
+      </div>
+
+      <div style="margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;" class="fade-up delay-5">
+        <a href="experience.html" class="btn-primary">My Experience</a>
+        <a href="contact.html" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Profile Card -->
+    <div class="fade-up delay-2">
+      <div class="profile-card">
+        <div class="profile-card-header">
+          <div class="profile-avatar">SD</div>
+          <div class="profile-name">Sipho Dladla</div>
+          <div class="profile-role">Software Developer · Founder</div>
+        </div>
+        <div class="profile-body">
+          <div class="info-row">
+            <div class="info-icon">🗓️</div>
+            <div><div class="info-lbl">Date of Birth</div><div class="info-val">09 June 1999</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🇸🇿</div>
+            <div><div class="info-lbl">Nationality</div><div class="info-val">Swazi</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div><div class="info-lbl">Hometown</div><div class="info-val">Mafucula Community, Simunye<br/>Lubombo Region, Eswatini</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🎓</div>
+            <div><div class="info-lbl">Qualification</div><div class="info-val">Diploma in Computer Science<br/>ECOT</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🏫</div>
+            <div><div class="info-lbl">High School</div><div class="info-val">Lomahasha Central High School<br/>Completed 2021</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">💼</div>
+            <div><div class="info-lbl">Venture</div><div class="info-val">Founder — Arophid Stockfella</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📧</div>
+            <div><div class="info-lbl">Email</div><div class="info-val"><a href="mailto:dsipho650@gmail.com" style="color:var(--accent);">dsipho650@gmail.com</a></div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div><div class="info-lbl">Phone</div><div class="info-val">+268 76894486<br/>+268 79894486</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
